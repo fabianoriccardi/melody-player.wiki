@@ -1,1 +1,1 @@
-Welcome to the melody-player-arduino wiki!
+Welcome to the MelodyPlayer wiki!
