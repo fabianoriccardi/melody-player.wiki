@@ -10,22 +10,23 @@ MelodyPlayer constructor takes 2 parameters: the pin and the PWM channel.
     
     MelodyPlayer(PIN_NUM, CHANNEL_NUM);
 
-If you want to use multiple buzzers at the time, you must specify *channels* belonging to different timers. You can get this information in the following table (original from [ESP32-Arduino](https://github.com/espressif/arduino-esp32) repository). e.g. to use 4 buzzers, you may choose the channel 0, 2, 4, 6.
+If you want to use multiple buzzers at the same time, you must specify *LEDC Channels* feeded by different timers. The following table shows the mapping between LEDC Channels and timers (reference: [ESP32-Arduino repository](https://github.com/espressif/arduino-esp32)). For example, to use all 4 buzzers, you can choose the *LEDC Channel* 0, 2, 4, and 6.
 
-Table LEDC Channel|Group|Channel|Timer Mapping:  
-** ledc: 0  => Group: 0, Channel: 0, Timer: 0  
-** ledc: 1  => Group: 0, Channel: 1, Timer: 0  
-** ledc: 2  => Group: 0, Channel: 2, Timer: 1  
-** ledc: 3  => Group: 0, Channel: 3, Timer: 1  
-** ledc: 4  => Group: 0, Channel: 4, Timer: 2  
-** ledc: 5  => Group: 0, Channel: 5, Timer: 2  
-** ledc: 6  => Group: 0, Channel: 6, Timer: 3  
-** ledc: 7  => Group: 0, Channel: 7, Timer: 3  
-** ledc: 8  => Group: 1, Channel: 0, Timer: 0  
-** ledc: 9  => Group: 1, Channel: 1, Timer: 0  
-** ledc: 10 => Group: 1, Channel: 2, Timer: 1  
-** ledc: 11 => Group: 1, Channel: 3, Timer: 1  
-** ledc: 12 => Group: 1, Channel: 4, Timer: 2  
-** ledc: 13 => Group: 1, Channel: 5, Timer: 2  
-** ledc: 14 => Group: 1, Channel: 6, Timer: 3  
-** ledc: 15 => Group: 1, Channel: 7, Timer: 3  
+| LEDC Channel | Group | Channel | Timer |
+|--------------|-------|---------|-------|
+| 0            | 0     | 0       | 0     |
+| 1            | 0     | 1       | 0     |
+| 2            | 0     | 2       | 1     |
+| 3            | 0     | 3       | 1     |
+| 4            | 0     | 4       | 2     |
+| 5            | 0     | 5       | 2     |
+| 6            | 0     | 6       | 3     |
+| 7            | 0     | 7       | 3     |
+| 8            | 1     | 0       | 0     |
+| 9            | 1     | 1       | 0     |
+| 10           | 1     | 2       | 1     |
+| 11           | 1     | 3       | 1     |
+| 12           | 1     | 4       | 2     |
+| 13           | 1     | 5       | 2     |
+| 14           | 1     | 6       | 3     |
+| 15           | 1     | 7       | 3     |
